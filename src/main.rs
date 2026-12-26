@@ -30,7 +30,7 @@ use std::env;
 use unigen::builder;
 
 const DEFAULT_SIZE: u32 = 30;
-const SHADER_ASSET_PATH: &str = "shaders/instancing.wgsl";
+const SHADER_ASSET_PATH: &str = "shaders/instancing.wesl";
 
 fn main() {
     App::new()
@@ -195,17 +195,17 @@ fn get_input_dir(
 
 // ---------------------------------------------------------------------------
 // Custom GPU instancing pipeline
-// Adapted from Bevy 0.19.1 examples/shader_advanced/custom_shader_instancing.rs
+// Adapted from Bevy 0.20.1 examples/shader_advanced/custom_shader_instancing.rs
 // ---------------------------------------------------------------------------
 
 #[derive(Component, Deref)]
 struct InstanceMaterialData(Vec<InstanceData>);
 
-impl SyncComponent for InstanceMaterialData {
+impl SyncComponent<RenderApp> for InstanceMaterialData {
     type Target = (Self, InstanceBuffer);
 }
 
-impl ExtractComponent for InstanceMaterialData {
+impl ExtractComponent<RenderApp> for InstanceMaterialData {
     type QueryData = &'static InstanceMaterialData;
     type QueryFilter = ();
     type Out = Self;
